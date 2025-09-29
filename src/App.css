@@ -1,0 +1,76 @@
+.App {
+    background-color: #F5F0E6;
+    min-height: 100vh;
+}
+
+body {
+    background-color: #F5F0E6;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', 'Source Sans Pro', sans-serif;
+}
+
+body::before {
+    display: none;
+}
+
+/* Common Section Title Styling */
+.section-title-common {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.section-title-common h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: #2D2D2D;
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title-common h2::before {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, #D2691E, #8B4513);
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.section-title-common p {
+    font-family: 'Inter', 'Source Sans Pro', sans-serif;
+    font-size: 1.1rem;
+    color: #666;
+    margin-top: 15px;
+}
+
+/* Responsive styles for common section titles */
+@media (max-width: 1024px) {
+    .section-title-common h2 {
+        font-size: 2.4rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-title-common h2 {
+        font-size: 2rem;
+    }
+    
+    .section-title-common {
+        margin-bottom: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-title-common h2 {
+        font-size: 1.6rem;
+    }
+    
+    .section-title-common p {
+        font-size: 1rem;
+    }
+}

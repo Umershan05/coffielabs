@@ -1,0 +1,118 @@
+import React, { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import './nav.css';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap-icons/font/bootstrap-icons.css';
+import logo from '../Assets/logo.png';
+
+function Nav() {
+  const [navbarBg, setNavbarBg] = useState(false);
+  const [isNavCollapsed, setIsNavCollapsed] = useState(true);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // Change navbar background on scroll
+  useEffect(() => {
+    const handleScroll = () => {
+      setNavbarBg(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Handle About navigation
+  const handleAboutClick = (e) => {
+    e.preventDefault();
+    navigate('/about');
+    setIsNavCollapsed(true); // Close mobile menu after clicking
+  };
+
+  // Close drawer when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (!isNavCollapsed && !event.target.closest('.navbar-collapse') && !event.target.closest('.navbar-toggler')) {
+        setIsNavCollapsed(true);
+      }
+    };
+
+    document.addEventListener('click', handleClickOutside);
+    return () => document.removeEventListener('click', handleClickOutside);
+  }, [isNavCollapsed]);
+
+  // Handle drawer close
+  const handleDrawerClose = () => {
+    setIsNavCollapsed(true);
+  };
+
+  return (
+    <nav className={`navbar navbar-expand-lg fixed-top px-4 ${navbarBg ? 'bg-white shadow' : 'bg-transparent'}`}>
+      <div className="container-fluid">
+        {/* Logo and Brand Name */}
+        <div className="navbar-brand-container">
+          <img src={logo} alt="Cery Solutions" className="logo-img" />
+          <span className="brand-name">COFFEE LABS</span>
+        </div>
+
+        {/* Navbar Toggler */}
+        <button
+          className="navbar-toggler"
+          type="button"
+          onClick={() => setIsNavCollapsed(!isNavCollapsed)}
+        >
+          <i className="bi bi-list text-dark"></i>
+        </button>
+
+        {/* Navigation Container with Home */}
+        <div className={`collapse navbar-collapse justify-content-center ${isNavCollapsed ? '' : 'show'}`} id="navbarNav">
+          {/* Mobile Close Button */}
+          <button className="mobile-close" onClick={handleDrawerClose}>
+            <i className="bi bi-x-lg"></i>
+          </button>
+
+          <div className="nav-wrapper">
+            {/* Home Link */}
+            <a 
+              className={`nav-link home-link ${location.pathname === '/' ? 'active' : ''}`} 
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/');
+                setIsNavCollapsed(true);
+              }}
+            >
+              Home
+            </a>
+
+            {/* Main Navigation */}
+            <ul className="navbar-nav nav-container">
+              <li className="nav-item">
+                <a
+                  className={`nav-link ${location.pathname === '/about' ? 'active' : ''}`}
+                  href="/about"
+                  onClick={handleAboutClick}
+                >
+                  About
+                </a>
+              </li>
+              <li className="nav-item">
+                <a 
+                  className={`nav-link ${location.pathname === '/product' ? 'active' : ''}`} 
+                  href="/product"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate('/product');
+                    setIsNavCollapsed(true);
+                  }}
+                >
+                  Product
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+export default Nav;
